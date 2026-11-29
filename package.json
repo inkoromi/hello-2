@@ -1,0 +1,27 @@
+{
+  "name": "hello13",
+  "version": "1.0.0",
+  "description": "hello",
+  "main": "main.js",
+  "author": "hello",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hello13.app",
+    "productName": "hello",
+    "files": ["main.js", "index.html", "package.json"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "portable": { "artifactName": "hello.exe" }
+  }
+}
